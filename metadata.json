@@ -1,0 +1,6 @@
+{
+  "name": "CS4108 Java Practical Exam Trainer",
+  "description": "An interactive local training platform for CS4108 Advanced Programming Java practical exams covering OOP, Functional Programming, Type Systems, Swing GUI, Event-Driven Programming, JavaFX, MVC, File I/O & Serialization, Generics & Reflection, and Multithreading.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,138 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-canvas: #F5F6FA;
+  --color-surface: #FFFFFF;
+  --color-surface-muted: #EFF1F7;
+  --color-code-bg: #F6F7FB;
+  --color-line: #E3E6F0;
+  --color-line-strong: #CBD1E1;
+
+  --color-ink: #1E2433;
+  --color-ink-secondary: #4B536B;
+  --color-ink-muted: #6C748C;
+
+  --color-accent: #5658C9;
+  --color-accent-hover: #4648B5;
+  --color-accent-soft: #EEEEFA;
+  --color-accent-ink: #3E40A8;
+
+  --color-correct: #15803D;
+  --color-correct-bg: #EFFAF3;
+  --color-correct-border: #BEE7CC;
+
+  --color-partial: #A16207;
+  --color-partial-bg: #FEF9EC;
+  --color-partial-border: #F2DB9B;
+
+  --color-wrong: #B91C1C;
+  --color-wrong-bg: #FEF2F2;
+  --color-wrong-border: #F4C2C2;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  button, a, textarea, input, select {
+    outline: none;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  textarea:focus-visible,
+  input:focus-visible,
+  select:focus-visible {
+    box-shadow: 0 0 0 3px rgba(86, 88, 201, 0.25);
+  }
+
+  code, pre, textarea.code-editor {
+    font-family: var(--font-mono);
+    tab-size: 4;
+  }
+}
+
+/* Polished inline Java code badge (replaces Markdown backticks everywhere) */
+.inline-code {
+  display: inline;
+  font-family: var(--font-mono);
+  font-size: 0.855em;
+  font-weight: 500;
+  line-height: 1.4;
+  color: #232A3C;
+  background-color: rgba(30, 36, 51, 0.055);
+  border: 1px solid rgba(30, 36, 51, 0.1);
+  border-radius: 0.32rem;
+  padding: 0.07em 0.36em;
+  vertical-align: baseline;
+  white-space: break-spaces;
+  word-break: break-word;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+/* Slightly calmer inline badge inside headings */
+h1 .inline-code,
+h2 .inline-code,
+h3 .inline-code {
+  font-size: 0.84em;
+  font-weight: 500;
+  padding: 0.05em 0.34em;
+}
+
+/* Readable Java editor styling */
+textarea.code-editor {
+  line-height: 1.68;
+  letter-spacing: -0.005em;
+  caret-color: var(--color-accent);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Soft calm scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #D0D5E4;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #B4BCD2;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
